@@ -1,0 +1,90 @@
+{
+  "cards": [
+    {
+      "id": "TUT_001",
+      "category": "TUT",
+      "character": "비서실장",
+      "text": "각하, 취임 첫날입니다. 국민은 화려한 쇼를, 재정팀은 텅 빈 곳간을 가리키고 있습니다. 취임식, 어떻게 하시겠습니까?",
+      "left": {
+        "label": "성대하게 갑시다",
+        "resultText": "광장이 들썩였다. 회계팀은 조용히 영수증을 태웠다.",
+        "statChange": { "people": 6, "market": -5 }
+      },
+      "right": {
+        "label": "조용히 넘깁시다",
+        "resultText": "곳간은 지켰지만, 실시간 검색어 1위는 '노잼 취임식'이었다.",
+        "statChange": { "market": 5, "people": -4 }
+      },
+      "tags": ["tutorial"]
+    },
+    {
+      "id": "TUT_002",
+      "category": "TUT",
+      "character": "경제수석",
+      "text": "장바구니 물가가 폭주합니다. 긴급 보조금을 풀면 국민이 웃고, 아끼면 시장이 웃습니다. 둘 다 웃기는 방법은… 아직 못 찾았습니다.",
+      "left": {
+        "label": "보조금을 풉시다",
+        "resultText": "마트 앞 줄이 길어졌다. 국채 그래프도 함께 길어졌다.",
+        "statChange": { "people": 6, "market": -6 }
+      },
+      "right": {
+        "label": "재정을 지킵시다",
+        "resultText": "투자자들은 박수쳤고, 가계부는 깊은 한숨을 쉬었다.",
+        "statChange": { "market": 6, "people": -5 }
+      },
+      "tags": ["tutorial"]
+    },
+    {
+      "id": "TUT_003",
+      "category": "TUT",
+      "character": "국가안보보좌관",
+      "text": "이웃 가상국 '북녘연방'이 국경에서 '단순 훈련'이라며 탱크를 굴립니다. 강하게 받아칠까요, 대화로 풀까요?",
+      "left": {
+        "label": "강경 대응한다",
+        "resultText": "국경은 단단해졌지만, 시민들은 방공호 위치를 검색하기 시작했다.",
+        "statChange": { "security": 7, "trust": -4 }
+      },
+      "right": {
+        "label": "대화로 푼다",
+        "resultText": "악수 사진은 멋졌다. 군 수뇌부는 표정 관리에 실패했다.",
+        "statChange": { "trust": 5, "security": -5 }
+      },
+      "tags": ["tutorial"]
+    },
+    {
+      "id": "TUT_004",
+      "category": "TUT",
+      "character": "청와대 대변인",
+      "text": "각하 측근의 '아주 작은' 의혹이 떴습니다. 선제적으로 공개할까요, 일단 모른 척할까요?",
+      "left": {
+        "label": "투명하게 공개한다",
+        "resultText": "솔직함은 칭찬받았지만, 뉴스는 사흘 내내 그 얘기뿐이었다.",
+        "statChange": { "trust": 7, "people": -3 }
+      },
+      "right": {
+        "label": "일단 덮어둔다",
+        "resultText": "오늘은 조용했다. 폭탄은 타이머만 맞춰둔 채.",
+        "statChange": { "trust": -6, "people": 3 }
+      },
+      "tags": ["tutorial"]
+    },
+    {
+      "id": "TUT_005",
+      "category": "TUT",
+      "character": "AI 정책보좌관 '오라클'",
+      "text": "안녕하세요 각하. 정책 AI '오라클'입니다. 방금 13,400개 시나리오를 돌려 최적해를 찾았어요. 제 조언, 따르시겠어요?",
+      "left": {
+        "label": "AI를 믿는다",
+        "resultText": "지표는 예뻐졌다. 사람들은 '그래서 누가 대통령이지?'라고 물었다.",
+        "statChange": { "market": 5, "trust": -2 },
+        "aiDependencyDelta": 1
+      },
+      "right": {
+        "label": "내가 판단한다",
+        "resultText": "오라클이 0.2초간 침묵했다. '인간적이시네요'라는 칭찬은 받았다.",
+        "statChange": { "trust": 4, "market": -2 }
+      },
+      "tags": ["tutorial", "ai"]
+    }
+  ]
+}

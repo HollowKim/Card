@@ -1,0 +1,81 @@
+{
+  "states": [
+    {
+      "id": "STA_RECESSION",
+      "name": "경제침체",
+      "description": "[임시] 시장이 얼어붙었다. 지갑도, 표심도 함께 식어간다.",
+      "durationKind": "turns",
+      "durationTurns": 6,
+      "trigger": {
+        "logic": "all",
+        "conditions": [ { "source": "market", "comparison": "lte", "value": 25 } ]
+      },
+      "perTurnEffect": {
+        "interval": 3,
+        "statChange": { "market": -5, "people": -3 }
+      }
+    },
+    {
+      "id": "STA_WAR",
+      "name": "전쟁위기",
+      "description": "[임시] 국경의 공기가 팽팽하다. 모두가 속보 알림을 끄지 못한다.",
+      "durationKind": "turns",
+      "durationTurns": 5,
+      "trigger": {
+        "logic": "all",
+        "conditions": [ { "source": "security", "comparison": "lte", "value": 25 } ]
+      },
+      "perTurnEffect": {
+        "interval": 1,
+        "statChange": { "market": -3, "people": -2 }
+      }
+    },
+    {
+      "id": "STA_FAKENEWS",
+      "name": "가짜뉴스 확산",
+      "description": "[임시] 진실보다 빠른 거짓말이 타임라인을 점령했다.",
+      "durationKind": "turns",
+      "durationTurns": 6,
+      "trigger": {
+        "logic": "all",
+        "conditions": [ { "source": "trust", "comparison": "lte", "value": 25 } ]
+      },
+      "perTurnEffect": {
+        "interval": 1,
+        "statChange": { "trust": -3 },
+        "randomPeopleMin": -3,
+        "randomPeopleMax": 3
+      }
+    },
+    {
+      "id": "STA_IMPEACH",
+      "name": "탄핵정국",
+      "description": "[임시] 국회 앞 마이크가 빼곡하다. 누군가는 매일 사퇴를 외친다.",
+      "durationKind": "untilCleared",
+      "durationTurns": 0,
+      "trigger": {
+        "logic": "all",
+        "conditions": [
+          { "source": "trust", "comparison": "lte", "value": 20 },
+          { "source": "people", "comparison": "lte", "value": 35 }
+        ]
+      },
+      "perTurnEffect": {
+        "interval": 1,
+        "statChange": { "trust": -2 }
+      }
+    },
+    {
+      "id": "STA_AI",
+      "name": "AI 의존",
+      "description": "[임시] 결정의 무게를 점점 AI에게 넘긴다. 편하지만, 어딘가 불안하다.",
+      "durationKind": "run",
+      "durationTurns": 0,
+      "trigger": {
+        "logic": "all",
+        "conditions": [ { "source": "aiDependency", "comparison": "gte", "value": 2 } ]
+      },
+      "perTurnEffect": {}
+    }
+  ]
+}
