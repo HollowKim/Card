@@ -7,6 +7,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
+using ReignsPresident.Data;
 using UnityEditor;
 using UnityEngine;
 
@@ -18,17 +19,17 @@ public static class DataValidator
         Debug.Log("[DataValidator] === 데이터 검증 시작 ===");
         int pass = 0, fail = 0;
 
-        // --- Cards (기대: 튜토리얼 5장) ---
+        // --- Cards (기대: MVP 80장) ---
         try
         {
-            var cards = DataLoader.LoadCards();
-            Debug.Log($"[DataValidator] cards.json   → {cards.Count}장 로드 (기대: 5)");
+            var cards = JsonGameData.LoadCards();
+            Debug.Log($"[DataValidator] cards source → {cards.Count}장 로드 (기대: 80)");
             var ids = new HashSet<string>();
             foreach (var c in cards)
             {
-                if (string.IsNullOrEmpty(c.id)) { Debug.LogWarning("[DataValidator] id 없는 카드 발견"); continue; }
-                if (!ids.Add(c.id)) Debug.LogWarning($"[DataValidator] 중복 카드 id: {c.id}");
-                if (c.left == null || c.right == null) Debug.LogWarning($"[DataValidator] {c.id}: 좌/우 선택지 누락");
+                if (string.IsNullOrEmpty(c.Id)) { Debug.LogWarning("[DataValidator] id 없는 카드 발견"); continue; }
+                if (!ids.Add(c.Id)) Debug.LogWarning($"[DataValidator] 중복 카드 id: {c.Id}");
+                if (c.Left == null || c.Right == null) Debug.LogWarning($"[DataValidator] {c.Id}: 좌/우 선택지 누락");
             }
             pass++;
         }
@@ -37,7 +38,7 @@ public static class DataValidator
         // --- Endings (기대: 9개) ---
         try
         {
-            var endings = DataLoader.LoadEndings();
+            var endings = JsonGameData.LoadEndings();
             Debug.Log($"[DataValidator] endings.json → {endings.Count}개 로드 (기대: 9)");
             pass++;
         }
@@ -46,10 +47,10 @@ public static class DataValidator
         // --- States (기대: 5개) ---
         try
         {
-            var states = DataLoader.LoadStates();
+            var states = JsonGameData.LoadStateEffects();
             Debug.Log($"[DataValidator] states.json  → {states.Count}개 로드 (기대: 5)");
             foreach (var s in states)
-                Debug.Log($"[DataValidator]   - {s.id} ({s.name}) / {s.durationKind} / 조건 {s.trigger.conditions.Count}개");
+                Debug.Log($"[DataValidator]   - {s.Id} ({s.Name}) / {s.DurationType}");
             pass++;
         }
         catch (Exception e) { fail++; Debug.LogError($"[DataValidator] states.json 파싱 실패: {e.Message}"); }

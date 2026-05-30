@@ -14,6 +14,8 @@
 using System;
 using System.Collections.Generic;
 
+namespace ReignsPresident.Data.Dto
+{
 /// <summary>네 가지 핵심 지표 키. 코드 내 계산/인덱싱용으로만 사용한다.</summary>
 public enum StatKey
 {
@@ -150,4 +152,5 @@ public class EndingCollection
 public class StatusEffectCollection
 {
     public List<StatusEffect> states;
+}
 }

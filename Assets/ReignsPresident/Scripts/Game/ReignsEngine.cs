@@ -25,9 +25,9 @@ namespace ReignsPresident.Game
 
         public ReignsEngine()
             : this(
-                CardDatabase.CreateCards(),
-                EndingDatabase.CreateEndings(),
-                StateEffectDatabase.CreateStateEffects(),
+                JsonGameData.LoadCards(),
+                JsonGameData.LoadEndings(),
+                JsonGameData.LoadStateEffects(),
                 null)
         {
         }
@@ -149,7 +149,7 @@ namespace ReignsPresident.Game
 
             if (_turn >= ReignsConstants.MaxTurns)
             {
-                _currentEnding = _endings["END_009"];
+                _currentEnding = _endings[ReignsConstants.TermCompleteEndingId];
                 return;
             }
 
@@ -283,42 +283,42 @@ namespace ReignsPresident.Game
         {
             if (_stats.People <= ReignsConstants.MinStatValue)
             {
-                return _endings["END_001"];
+                return _endings[ReignsConstants.PeopleLowEndingId];
             }
 
             if (_stats.People >= ReignsConstants.MaxStatValue)
             {
-                return _endings["END_002"];
+                return _endings[ReignsConstants.PeopleHighEndingId];
             }
 
             if (_stats.Market <= ReignsConstants.MinStatValue)
             {
-                return _endings["END_003"];
+                return _endings[ReignsConstants.MarketLowEndingId];
             }
 
             if (_stats.Market >= ReignsConstants.MaxStatValue)
             {
-                return _endings["END_004"];
+                return _endings[ReignsConstants.MarketHighEndingId];
             }
 
             if (_stats.Security <= ReignsConstants.MinStatValue)
             {
-                return _endings["END_005"];
+                return _endings[ReignsConstants.SecurityLowEndingId];
             }
 
             if (_stats.Security >= ReignsConstants.MaxStatValue)
             {
-                return _endings["END_006"];
+                return _endings[ReignsConstants.SecurityHighEndingId];
             }
 
             if (_stats.Trust <= ReignsConstants.MinStatValue)
             {
-                return _endings["END_007"];
+                return _endings[ReignsConstants.TrustLowEndingId];
             }
 
             if (_stats.Trust >= ReignsConstants.MaxStatValue)
             {
-                return _endings["END_008"];
+                return _endings[ReignsConstants.TrustHighEndingId];
             }
 
             return null;
@@ -444,15 +444,15 @@ namespace ReignsPresident.Game
         {
             string[] requiredEndingIds =
             {
-                "END_001",
-                "END_002",
-                "END_003",
-                "END_004",
-                "END_005",
-                "END_006",
-                "END_007",
-                "END_008",
-                "END_009"
+                ReignsConstants.PeopleLowEndingId,
+                ReignsConstants.PeopleHighEndingId,
+                ReignsConstants.MarketLowEndingId,
+                ReignsConstants.MarketHighEndingId,
+                ReignsConstants.SecurityLowEndingId,
+                ReignsConstants.SecurityHighEndingId,
+                ReignsConstants.TrustLowEndingId,
+                ReignsConstants.TrustHighEndingId,
+                ReignsConstants.TermCompleteEndingId
             };
 
             for (int i = 0; i < requiredEndingIds.Length; i++)

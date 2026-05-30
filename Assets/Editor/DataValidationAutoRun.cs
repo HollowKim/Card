@@ -12,6 +12,7 @@ using System;
 using System.IO;
 using System.Text;
 using System.Collections.Generic;
+using ReignsPresident.Data;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;
@@ -34,24 +35,24 @@ public static class DataValidationAutoRun
         // --- Cards ---
         try
         {
-            var cards = DataLoader.LoadCards();
-            sb.AppendLine($"cards.json   : {cards.Count} (기대 5)");
+            var cards = JsonGameData.LoadCards();
+            sb.AppendLine($"cards source : {cards.Count} (기대 80)");
             var ids = new HashSet<string>();
             foreach (var c in cards)
             {
-                if (string.IsNullOrEmpty(c.id)) sb.AppendLine("  WARN: id 없는 카드");
-                else if (!ids.Add(c.id)) sb.AppendLine($"  WARN: 중복 id {c.id}");
-                if (c.left == null || c.right == null) sb.AppendLine($"  WARN: {c.id} 좌/우 선택지 누락");
+                if (string.IsNullOrEmpty(c.Id)) sb.AppendLine("  WARN: id 없는 카드");
+                else if (!ids.Add(c.Id)) sb.AppendLine($"  WARN: 중복 id {c.Id}");
+                if (c.Left == null || c.Right == null) sb.AppendLine($"  WARN: {c.Id} 좌/우 선택지 누락");
             }
             if (cards.Count > 0)
             {
                 var c0 = cards[0];
-                sb.AppendLine($"  sample[{c0.id}] left.statChange.people={c0.left.statChange.people}, market={c0.left.statChange.market}; right.label='{c0.right.label}'");
+                sb.AppendLine($"  sample[{c0.Id}] left.statChange.people={c0.Left.StatChange.People}, market={c0.Left.StatChange.Market}; right.label='{c0.Right.Label}'");
             }
             // AI 카드의 aiDependencyDelta 역직렬화 확인
             foreach (var c in cards)
-                if (c.left != null && c.left.aiDependencyDelta != 0)
-                    sb.AppendLine($"  aiDependencyDelta ok: {c.id}.left = {c.left.aiDependencyDelta}");
+                if (c.Left != null && c.Left.AiDependencyDelta != 0)
+                    sb.AppendLine($"  aiDependencyDelta ok: {c.Id}.left = {c.Left.AiDependencyDelta}");
             pass++;
         }
         catch (Exception e) { fail++; sb.AppendLine($"cards.json   : FAIL - {e.Message}"); }
@@ -59,10 +60,10 @@ public static class DataValidationAutoRun
         // --- Endings ---
         try
         {
-            var endings = DataLoader.LoadEndings();
+            var endings = JsonGameData.LoadEndings();
             sb.AppendLine($"endings.json : {endings.Count} (기대 9)");
             foreach (var en in endings)
-                sb.AppendLine($"  - {en.id} ({en.name}) / {en.type}");
+                sb.AppendLine($"  - {en.Id} ({en.Name}) / {en.Type}");
             pass++;
         }
         catch (Exception e) { fail++; sb.AppendLine($"endings.json : FAIL - {e.Message}"); }
@@ -70,13 +71,11 @@ public static class DataValidationAutoRun
         // --- States ---
         try
         {
-            var states = DataLoader.LoadStates();
+            var states = JsonGameData.LoadStateEffects();
             sb.AppendLine($"states.json  : {states.Count} (기대 5)");
             foreach (var s in states)
             {
-                int condCount = (s.trigger != null && s.trigger.conditions != null) ? s.trigger.conditions.Count : 0;
-                int interval = (s.perTurnEffect != null) ? s.perTurnEffect.interval : 0;
-                sb.AppendLine($"  - {s.id} ({s.name}) / {s.durationKind} dur={s.durationTurns} / cond={condCount} / interval={interval}");
+                sb.AppendLine($"  - {s.Id} ({s.Name}) / {s.DurationType} dur={s.DurationTurns} / interval={s.PerTurnInterval}");
             }
             pass++;
         }
